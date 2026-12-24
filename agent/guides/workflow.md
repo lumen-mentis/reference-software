@@ -4,6 +4,7 @@ Define issue-scoped development, gate-based progression and accountable agent co
 ## Contents
 - Intake and specification
 - Implement and verify
+- Phase completion
 - Delegation and handoff
 - References
 
@@ -18,7 +19,13 @@ Define issue-scoped development, gate-based progression and accountable agent co
 - Start with acceptance/contract tests, then implement minimal vertical slices and negative cases. Maintain API-first compatibility and logical boundaries.
 - Prefer deterministic mock AI during development and CI; live provider calls require explicit cost/privacy approval.
 - Run quality checks for changed boundaries; record exact commands, commit, PASS/FAIL/NOT RUN, and reproducible evidence. Fix failures or mark BLOCKED/Draft.
-- No automatic promotion of reference implementation to production, no release tags or physical extraction without separate human decision.
+- No automatic promotion of reference implementation to production, no release/tag mutation by agents or physical extraction without separate human decision.
+
+## Phase completion
+- Work only on the authorized phase; Basic → Baseline → Extension. The [phase and tag guide](phase-tags.md) defines entry, exit and immutable completion tags.
+- Before a phase-completion PR, consolidate stage acceptance evidence and provide a candidate commit. After human review/Merge, verify the actual merged main SHA and report any remaining tests; the human maintainer creates/pushes the annotated phase tag only after acceptance.
+- A stage is not complete merely because a feature PR is merged. The stage-level tag must match the verified integrated commit; do not advance until the prior stage tag, acceptance and new user authorization are confirmed. G3/G4 remain prerequisites for Extension.
+- Never treat a tag as authorization to deploy, release, change the contract or start a later stage.
 
 ## Delegation and handoff
 - Lead: scope, dependency graph, integration, evidence. Specialist roles: architecture/contract, core/AI, backend/API/DB, frontend/UI, independent QA.

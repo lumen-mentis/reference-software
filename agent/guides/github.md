@@ -5,6 +5,7 @@ Use GitHub CLI or an authorized connector for Issue, PR and Comment collaboratio
 - Scope and conventions
 - Allowed operations
 - Human gates
+- Completion tags
 - References
 
 ## Scope and conventions
@@ -39,7 +40,10 @@ gh pr review N -R lumen-mentis/reference-software --comment --body-file review.m
 Use draft PR if not verified; comments are advisory, not human approval. Inline review: confirm latest SHA/path/line against diff. Never edit/delete another person's comment. No unapproved closing, assigning, labels, or editing permissions.
 
 ## Human gates
-No repo creation/deletion, main push, merge by any route including API or auto-merge, force push, approve, protection bypass, package publish, release or production deployment by agent. Authorized initial bootstrap is separate. Humans configure main protection, no bypass, independent review (at least one), stale approval dismissal, resolved conversations, actual CI required checks, no force push. Guidance is not technical enforcement: restrict agent identity/tools and verify actual repository policy. No approval or merge claimed before observed.
+No repo creation/deletion, main push, merge by any route including API or auto-merge, force push, approve, protection bypass, create/push/move/delete tags, package publish, release or production deployment by agent. Authorized initial bootstrap is separate. Humans configure main protection, no bypass, independent review (at least one), stale approval dismissal, resolved conversations, actual CI required checks, no force push. Guidance is not technical enforcement: restrict agent identity/tools and verify actual repository policy. No approval or merge claimed before observed.
+
+## Completion tags
+The sole phase completion tag names are `basic`, `baseline`, and `extension`. They are annotated and immutable; no Agent writes to `refs/tags/*`. At the stage gate, the Agent provides actual acceptance evidence, the integrated commit SHA, and human-only commands. Verify the remote tag target after the human pushes it; never replace an existing tag. See [Phase and Tag Guide](phase-tags.md). Branch protection does not itself protect tags: administrators may independently configure tag rulesets. Both repositories' `main` branches were observed protected on 2026-12-24; specific rules and enforcement require human verification.
 
 ## References
 - Locked `docs/05-collaboration.md` and `agent/guides/github.md`.

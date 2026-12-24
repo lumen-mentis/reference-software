@@ -8,6 +8,7 @@ Lumen의 실행 가능한 참조 구현을 개발하는 저장소. [lumen-mentis
 ## 목차
 - 설계 정본
 - 개발 방향
+- 단계 완료 및 Git Tag
 - Repository 경계
 - CLI 시작
 - 협업 및 품질
@@ -26,11 +27,18 @@ Lumen의 실행 가능한 참조 구현을 개발하는 저장소. [lumen-mentis
 | 인프라·협업·품질 | [04–06 문서](https://github.com/lumen-mentis/documentation/tree/5cb7f6e8e8a4d41d1441230c941dbb005ae75af7/docs) |
 
 ## 개발 방향
-| 단계 | 범위 | Gate |
-|---|---|---|
-| Basic | 주제 독립 인증·REST API·DB·AI·대화 이력·예외·로깅, general Profile | 공통 기능과 계약 검증 |
-| Baseline v0.1.1 | 동일 코드에 codyssey Profile, Manager/Tutor 정책, 7 HTTP API·3 tables·최근 성공 Q/A 최대 5쌍 | G3 필수 검증 |
-| Extension v0.2 제안 | 다중 대화방·Project·Tag·관리자 문맥 설정, 제안 27 operations·8 tables | G3 완료 및 G4 승인 전 구현 금지 |
+| 단계 | 범위 | Gate | 완료 Git Tag |
+|---|---|---|---|
+| Basic | 주제 독립 인증·REST API·DB·AI·대화 이력·예외·로깅, general Profile; v0.1.1의 7 HTTP API·3 tables | 공통 기능과 계약 검증 및 인간 인수 | `basic` |
+| Baseline v0.1.1 | 동일 코드에 codyssey Profile, Manager/Tutor 정책, 최근 성공 Q/A 최대 5쌍 | G3 필수 검증 및 인간 인수 | `baseline` |
+| Extension v0.2 제안 | 다중 대화방·Project·Tag·관리자 문맥 설정, 제안 27 operations·8 tables | G3 완료, G4 착수 승인 및 확장 인수 | `extension` |
+
+## 단계 완료 및 Git Tag
+- 각 Tag는 해당 단계의 검증·인수 후 `main`에 반영된 정확한 Commit을 가리키는 고정 참조이다. Annotated Tag를 사용하며 이동·삭제·재사용하지 않는다.
+- 단계별 Tag와 API Contract 버전, 문서 개정, 제품 Release 버전은 독립적이다. `basic`/`baseline`/`extension`은 출시 선언이 아니다.
+- 사람만 완료 Tag를 생성·Push한다. Agent는 증거와 후보 SHA 및 명령을 제시하며 직접 Tag를 생성·Push하거나 Merge하지 않는다.
+- 다음 단계는 직전 단계의 Tag 및 인수 확인과 사용자의 명시적 착수 지시 이후 진행한다. Extension에는 G3 완료와 G4 승인도 필요하다.
+- 구체적인 검증 기준/태그 명령: [Phase and Tag Guide](agent/guides/phase-tags.md).
 
 ## Repository 경계
 예정 구조(아래 구현 디렉터리는 후속 개발에서 생성).
@@ -43,7 +51,7 @@ reference-software/
 ├── tests/      # unit, integration, contract, e2e
 ├── docker/     # Docker/NGINX
 ├── scripts/    # harness and future development tooling
-├── agent/      # shared guides, handoffs
+├── agent/      # shared guides, prompts, handoffs
 ├── .agents/    # Codex skills
 ├── .claude/    # Claude Code skills
 └── .github/    # contribution templates
@@ -60,12 +68,12 @@ gh auth status
 codex
 claude
 ```
-[Quick Start](agent/guides/quick-start.md) 참고. 실제 구현은 지시된 Issue부터 착수.
+[Quick Start](agent/guides/quick-start.md) 참고. 최초 Basic 개발은 [공통 개발 프롬프트](agent/prompt/01-basic-development.md)를 Codex 또는 Claude Code에 전달하여 착수하며, 이후 해당 단계 Issue를 기준으로 작업한다.
 
 ## 협업 및 품질
 - [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) 공통 지침.
 - [Workflow](agent/guides/workflow.md), [Architecture](agent/guides/architecture.md), [GitHub](agent/guides/github.md), [Quality](agent/guides/quality.md), [Handoff](agent/guides/handoff.md).
-- Issue 기반 브랜치, PR 및 독립 인간 리뷰. Agent는 승인 범위에서 Issue/PR/Comment 처리 가능. Merge·main 직접 Push·auto-merge·운영 배포 금지.
+- Issue 기반 브랜치, PR 및 독립 인간 리뷰. Agent는 승인 범위에서 Issue/PR/Comment 처리 가능. Merge·main 직접 Push·auto-merge·Tag 생성/Push·운영 배포 금지. 두 Repository의 `main` 보호 상태는 2026-12-24 기준 확인됨. 개별 보호 설정의 실제 집행 범위는 사람 관리자가 지속적으로 검증한다.
 - Reference Software의 Agent 활동을 팀원 개별 기여 실적으로 허위 산정하지 않음.
 
 ## References
