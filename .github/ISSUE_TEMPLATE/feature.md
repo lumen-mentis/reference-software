@@ -1,7 +1,7 @@
 ---
 name: Feature or task
 about: Define an implementation, test, or maintenance task
-title: "[Basic/Baseline] "
+title: "[Basic/Baseline/Extension] "
 labels: ""
 assignees: ""
 ---
@@ -9,6 +9,7 @@ assignees: ""
 - Stage:
 - R / WBS:
 - Documentation SHA / contract:
+- Prior phase tag / approval (if applicable):
 
 ## Scope and exclusions
 

@@ -21,7 +21,7 @@ Layered Modular Monolith; logical split first, physical extraction after approve
 - Basic: general Profile. Baseline: codyssey Profile. Both use the same 7 HTTP operations, 3 tables and fixed last maximum 5 successful Q/A pairs. Use exact schema, error envelope, cookie, ownership, ordering and internal protocols in the locked original contract.
 - Select one approved static Profile per deployment through CHATBOT_PROFILE. Validate at startup, fail invalid selection; no hot reload, request-based selection, role fields or extra endpoints merely for Profile. Server-only prompts never enter public metadata, bundle, logs or responses.
 - Manager/Tutor is AI response policy, not authorization. Retain identical generic implementation/API/DB across Profile changes. Separate databases for distinct deployed topics unless migration is approved.
-- Extension v0.2 is proposal, not active contract. Do not build rooms/projects/tags/admin settings until G3 completed, G4 approved and interface version agreed. Never mix versions.
+- Extension v0.2 is proposal, not active contract. Do not build rooms/projects/tags/admin settings until G3 completed, G4 approved and interface version agreed. Never mix versions. Phase transition also follows the verified completion tags and explicit authorization in the [Phase and Tag Guide](phase-tags.md).
 - Use synthetic data; do not expose sessions, tokens, AI keys, user content or full prompts. Preserve SQLite constraints/foreign keys and transaction semantics. PostgreSQL migration is separately approved.
 
 ## Change control
