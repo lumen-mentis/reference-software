@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Error",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "BAD_REQUEST",
+        "INVALID_CREDENTIALS",
+        "UNAUTHORIZED",
+        "FORBIDDEN",
+        "USERNAME_EXISTS",
+        "VALIDATION_ERROR",
+        "DB_ERROR",
+        "INTERNAL_ERROR",
+        "AI_API_ERROR",
+        "AI_RATE_LIMIT",
+        "AI_TIMEOUT"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ],
+  "additionalProperties": false
+}

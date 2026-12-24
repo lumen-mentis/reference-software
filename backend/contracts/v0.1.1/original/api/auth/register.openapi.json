@@ -1,0 +1,302 @@
+{
+  "post": {
+    "operationId": "register",
+    "summary": "회원가입",
+    "security": [],
+    "responses": {
+      "201": {
+        "description": "성공",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../schemas/auth/register-success.schema.json"
+            },
+            "example": {
+              "success": true,
+              "data": {
+                "user_id": 1,
+                "username": "hong",
+                "created_at": "2026-12-13T06:00:00Z"
+              },
+              "error": null
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "BAD_REQUEST",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "BAD_REQUEST"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "BAD_REQUEST": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "BAD_REQUEST",
+                    "message": "잘못된 요청입니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "FORBIDDEN",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "FORBIDDEN": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "FORBIDDEN",
+                    "message": "허용되지 않은 요청입니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "409": {
+        "description": "USERNAME_EXISTS",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "USERNAME_EXISTS"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "USERNAME_EXISTS": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "USERNAME_EXISTS",
+                    "message": "이미 사용 중인 아이디입니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "VALIDATION_ERROR",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "VALIDATION_ERROR"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "VALIDATION_ERROR": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "입력값을 확인해 주세요."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "DB_ERROR / INTERNAL_ERROR",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "DB_ERROR",
+                            "INTERNAL_ERROR"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "DB_ERROR": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "DB_ERROR",
+                    "message": "데이터 처리에 실패했습니다."
+                  }
+                }
+              },
+              "INTERNAL_ERROR": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "서버 오류가 발생했습니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "../../schemas/auth/register-request.schema.json"
+          },
+          "example": {
+            "username": "hong",
+            "password": "ExamplePassword123!"
+          }
+        }
+      }
+    }
+  }
+}

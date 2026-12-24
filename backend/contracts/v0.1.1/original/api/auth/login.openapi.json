@@ -1,0 +1,307 @@
+{
+  "post": {
+    "operationId": "login",
+    "summary": "로그인",
+    "security": [],
+    "responses": {
+      "200": {
+        "description": "성공",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "Set-Cookie": {
+            "description": "session_id 세션 쿠키 발급 또는 만료",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../schemas/auth/user-success.schema.json"
+            },
+            "example": {
+              "success": true,
+              "data": {
+                "user_id": 1,
+                "username": "hong"
+              },
+              "error": null
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "BAD_REQUEST",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "BAD_REQUEST"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "BAD_REQUEST": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "BAD_REQUEST",
+                    "message": "잘못된 요청입니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "INVALID_CREDENTIALS",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "INVALID_CREDENTIALS"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "INVALID_CREDENTIALS": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "INVALID_CREDENTIALS",
+                    "message": "아이디 또는 비밀번호가 일치하지 않습니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "FORBIDDEN",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "FORBIDDEN": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "FORBIDDEN",
+                    "message": "허용되지 않은 요청입니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "VALIDATION_ERROR",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "VALIDATION_ERROR"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "VALIDATION_ERROR": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "입력값을 확인해 주세요."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "DB_ERROR / INTERNAL_ERROR",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "DB_ERROR",
+                            "INTERNAL_ERROR"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "DB_ERROR": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "DB_ERROR",
+                    "message": "데이터 처리에 실패했습니다."
+                  }
+                }
+              },
+              "INTERNAL_ERROR": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "서버 오류가 발생했습니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "../../schemas/auth/login-request.schema.json"
+          },
+          "example": {
+            "username": "hong",
+            "password": "ExamplePassword123!"
+          }
+        }
+      }
+    }
+  }
+}

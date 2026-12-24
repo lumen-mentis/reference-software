@@ -1,0 +1,440 @@
+/* Generic design tokens and component styles. Neutral, WCAG AA contrast. */
+:root {
+  --lu-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --lu-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --lu-color-bg: #f6f7f9;
+  --lu-color-surface: #ffffff;
+  --lu-color-text: #1b1f24;
+  --lu-color-muted: #555e69;
+  --lu-color-border: #d0d5dc;
+  --lu-color-primary: #1f5fbf;
+  --lu-color-primary-hover: #194e9e;
+  --lu-color-primary-text: #ffffff;
+  --lu-color-focus: #0b57d0;
+  --lu-color-danger: #b3261e;
+  --lu-color-danger-bg: #fdecea;
+  --lu-color-success: #1d6b38;
+  --lu-color-success-bg: #e7f5ec;
+  --lu-color-user-bubble: #e6eefb;
+  --lu-color-assistant-bubble: #ffffff;
+  --lu-radius: 10px;
+  --lu-radius-sm: 6px;
+  --lu-space-1: 4px;
+  --lu-space-2: 8px;
+  --lu-space-3: 12px;
+  --lu-space-4: 16px;
+  --lu-space-5: 24px;
+  --lu-space-6: 32px;
+  --lu-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 1px 6px rgb(0 0 0 / 4%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lu-color-bg: #121417;
+    --lu-color-surface: #1c1f24;
+    --lu-color-text: #e8eaed;
+    --lu-color-muted: #a5adb8;
+    --lu-color-border: #3a404a;
+    --lu-color-primary: #7fb0ff;
+    --lu-color-primary-hover: #a3c6ff;
+    --lu-color-primary-text: #0d1b2e;
+    --lu-color-focus: #a3c6ff;
+    --lu-color-danger: #ffb4ab;
+    --lu-color-danger-bg: #3b1a17;
+    --lu-color-success: #8fd6a6;
+    --lu-color-success-bg: #16301f;
+    --lu-color-user-bubble: #22344f;
+    --lu-color-assistant-bubble: #1c1f24;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--lu-font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--lu-color-text);
+  background: var(--lu-color-bg);
+}
+
+:focus-visible {
+  outline: 3px solid var(--lu-color-focus);
+  outline-offset: 2px;
+}
+
+.lu-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.lu-skip-link:focus {
+  left: var(--lu-space-2);
+  top: var(--lu-space-2);
+  z-index: 10;
+  padding: var(--lu-space-2) var(--lu-space-3);
+  background: var(--lu-color-surface);
+  color: var(--lu-color-text);
+  border-radius: var(--lu-radius-sm);
+}
+
+/* Shell */
+.lu-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.lu-shell__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lu-space-3);
+  padding: var(--lu-space-3) var(--lu-space-5);
+  background: var(--lu-color-surface);
+  border-bottom: 1px solid var(--lu-color-border);
+}
+.lu-shell__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.lu-shell__subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--lu-color-muted);
+}
+.lu-shell__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--lu-space-3);
+}
+.lu-shell__main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--lu-space-5);
+}
+.lu-shell__main:focus {
+  outline: none;
+}
+.lu-shell__footer {
+  padding: var(--lu-space-3) var(--lu-space-5);
+  font-size: 0.8125rem;
+  color: var(--lu-color-muted);
+  text-align: center;
+}
+
+/* Button */
+.lu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lu-space-2);
+  min-height: 44px;
+  padding: var(--lu-space-2) var(--lu-space-4);
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--lu-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.lu-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.lu-button--primary {
+  background: var(--lu-color-primary);
+  color: var(--lu-color-primary-text);
+}
+.lu-button--primary:not(:disabled):hover {
+  background: var(--lu-color-primary-hover);
+}
+.lu-button--secondary {
+  background: var(--lu-color-surface);
+  color: var(--lu-color-text);
+  border-color: var(--lu-color-border);
+}
+.lu-button--ghost {
+  background: transparent;
+  color: var(--lu-color-text);
+}
+.lu-link-button {
+  padding: 0;
+  font: inherit;
+  color: var(--lu-color-primary);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Form & fields */
+.lu-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lu-space-4);
+  width: 100%;
+  max-width: 420px;
+  margin: var(--lu-space-5) auto;
+  padding: var(--lu-space-5);
+  background: var(--lu-color-surface);
+  border: 1px solid var(--lu-color-border);
+  border-radius: var(--lu-radius);
+  box-shadow: var(--lu-shadow);
+}
+.lu-form__title {
+  margin: 0;
+  font-size: 1.375rem;
+}
+.lu-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lu-space-1);
+}
+.lu-field__label,
+.lu-composer__label {
+  font-weight: 600;
+}
+.lu-field__input,
+.lu-composer__input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--lu-space-2) var(--lu-space-3);
+  font: inherit;
+  color: var(--lu-color-text);
+  background: var(--lu-color-surface);
+  border: 1px solid var(--lu-color-border);
+  border-radius: var(--lu-radius-sm);
+}
+.lu-field--invalid .lu-field__input,
+.lu-composer__input[aria-invalid="true"] {
+  border-color: var(--lu-color-danger);
+}
+.lu-field__hint,
+.lu-composer__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--lu-color-muted);
+}
+.lu-field__error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--lu-color-danger);
+}
+
+/* Banners */
+.lu-error-banner,
+.lu-notice {
+  padding: var(--lu-space-3) var(--lu-space-4);
+  border-radius: var(--lu-radius-sm);
+  border: 1px solid;
+}
+.lu-error-banner {
+  color: var(--lu-color-danger);
+  background: var(--lu-color-danger-bg);
+  border-color: var(--lu-color-danger);
+}
+.lu-error-banner__message {
+  margin: 0;
+  font-weight: 600;
+}
+.lu-error-banner__meta {
+  margin: var(--lu-space-1) 0 0;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.lu-error-banner__code {
+  font-family: var(--lu-font-mono);
+  user-select: all;
+}
+.lu-error-banner__dismiss {
+  margin-top: var(--lu-space-2);
+}
+.lu-notice--info {
+  color: var(--lu-color-text);
+  background: var(--lu-color-surface);
+  border-color: var(--lu-color-border);
+}
+.lu-notice--success {
+  color: var(--lu-color-success);
+  background: var(--lu-color-success-bg);
+  border-color: var(--lu-color-success);
+}
+
+/* Loading */
+.lu-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lu-space-2);
+  padding: var(--lu-space-4);
+  color: var(--lu-color-muted);
+}
+.lu-loading--inline {
+  display: inline-flex;
+  padding: 0;
+}
+.lu-loading__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--lu-color-border);
+  border-top-color: var(--lu-color-primary);
+  border-radius: 50%;
+  animation: lu-spin 0.8s linear infinite;
+}
+@keyframes lu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lu-loading__spinner {
+    animation: none;
+  }
+}
+
+/* Messages */
+.lu-message-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lu-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lu-message-list__item {
+  display: flex;
+}
+.lu-message-list__item--user {
+  justify-content: flex-end;
+}
+.lu-bubble {
+  max-width: min(100%, 680px);
+  padding: var(--lu-space-3) var(--lu-space-4);
+  border: 1px solid var(--lu-color-border);
+  border-radius: var(--lu-radius);
+}
+.lu-bubble--user {
+  background: var(--lu-color-user-bubble);
+}
+.lu-bubble--assistant {
+  background: var(--lu-color-assistant-bubble);
+}
+.lu-bubble__label {
+  margin: 0 0 var(--lu-space-1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--lu-color-muted);
+}
+.lu-bubble__text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lu-bubble__meta {
+  margin: var(--lu-space-1) 0 0;
+  font-size: 0.75rem;
+  color: var(--lu-color-muted);
+}
+.lu-message-list__footer {
+  margin-top: var(--lu-space-3);
+}
+
+/* Composer */
+.lu-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lu-space-2);
+}
+.lu-composer__row {
+  display: flex;
+  gap: var(--lu-space-2);
+  align-items: flex-end;
+}
+.lu-composer__input {
+  flex: 1;
+  resize: vertical;
+}
+@media (max-width: 560px) {
+  .lu-composer__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lu-shell__main {
+    padding: var(--lu-space-3);
+  }
+  .lu-shell__header {
+    padding: var(--lu-space-3);
+  }
+}
+
+/* History */
+.lu-history__heading {
+  margin: 0 0 var(--lu-space-3);
+  font-size: 1.125rem;
+}
+.lu-history__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lu-space-2);
+  margin: 0 0 var(--lu-space-3);
+  padding: 0;
+  list-style: none;
+}
+.lu-history__select,
+.lu-history__static {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lu-space-1);
+  width: 100%;
+  padding: var(--lu-space-3);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--lu-color-surface);
+  border: 1px solid var(--lu-color-border);
+  border-radius: var(--lu-radius-sm);
+}
+.lu-history__select {
+  cursor: pointer;
+}
+.lu-history__title {
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lu-history__description {
+  color: var(--lu-color-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lu-history__meta {
+  font-size: 0.75rem;
+  color: var(--lu-color-muted);
+}
+.lu-load-more {
+  display: flex;
+  justify-content: center;
+  margin: var(--lu-space-3) 0;
+}
+.lu-empty {
+  padding: var(--lu-space-5);
+  text-align: center;
+  color: var(--lu-color-muted);
+  border: 1px dashed var(--lu-color-border);
+  border-radius: var(--lu-radius);
+}
+.lu-empty__title {
+  margin: 0;
+  font-weight: 600;
+}
+.lu-empty__description {
+  margin: var(--lu-space-1) 0 0;
+}

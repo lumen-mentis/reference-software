@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIContext",
+  "type": "array",
+  "items": {
+    "$ref": "ai-message.schema.json"
+  },
+  "minItems": 1,
+  "maxItems": 11,
+  "description": "내부 AI 모듈 계약. 이전 5개 Q/A 및 현재 질문."
+}

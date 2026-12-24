@@ -1,0 +1,6 @@
+# Backend-owned, server-only application configuration (never served publicly).
+# The active profile is selected at startup with CHATBOT_PROFILE and must be on
+# this allowlist. Basic phase: only the general profile is approved.
+profiles:
+  root: profiles
+  allowed: [general]

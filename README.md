@@ -3,13 +3,14 @@
 *Illuminate the Mind, Enlighten the World.*
 
 ## Abstract
-Lumen의 실행 가능한 참조 구현을 개발하는 저장소. [lumen-mentis/documentation](https://github.com/lumen-mentis/documentation)은 기획·설계·계약·품질의 정본이다. Reference Software는 Basic → Baseline → 승인된 Extension 순으로 해당 요구사항을 구현 및 검증하며, 향후 독립 Core/Backend/Frontend/UI 저장소로 옮길 수 있는 논리적 경계를 유지한다. 기존 문서 버전 v1.6과 Contract v0.1.1을 출발 기준으로 고정한다. 현재 상태는 하네스 초기화이며, 애플리케이션 구현·테스트·배포는 시작하지 않았다.
+Lumen의 실행 가능한 참조 구현을 개발하는 저장소. [lumen-mentis/documentation](https://github.com/lumen-mentis/documentation)은 기획·설계·계약·품질의 정본이다. Reference Software는 Basic → Baseline → 승인된 Extension 순으로 해당 요구사항을 구현 및 검증하며, 향후 독립 Core/Backend/Frontend/UI 저장소로 옮길 수 있는 논리적 경계를 유지한다. 기존 문서 버전 v1.6과 Contract v0.1.1을 출발 기준으로 고정한다. 현재 상태는 **Basic 구현 검토 단계**이다(Issue #5). 주제 독립 Core·Backend·Frontend/UI, general Profile, v0.1.1의 7 HTTP API·3 tables가 구현되었고 결정적 Fake AI로 검증되었다. 실제 AI 호출, Docker 실행, 클라우드 배포와 인간 인수는 아직 완료되지 않았으며 `basic` Tag는 생성되지 않았다.
 
 ## 목차
 - 설계 정본
 - 개발 방향
 - 단계 완료 및 Git Tag
 - Repository 경계
+- 로컬 실행 및 데모
 - CLI 시작
 - 협업 및 품질
 - References
@@ -41,14 +42,14 @@ Lumen의 실행 가능한 참조 구현을 개발하는 저장소. [lumen-mentis
 - 구체적인 검증 기준/태그 명령: [Phase and Tag Guide](agent/guides/phase-tags.md).
 
 ## Repository 경계
-예정 구조(아래 구현 디렉터리는 후속 개발에서 생성).
+Basic 구현 구조.
 ```text
 reference-software/
-├── core/       # Domain-independent Python library
-├── backend/    # FastAPI, auth, services, repositories, config
+├── core/       # Domain-independent Python library (chatbot_core)
+├── backend/    # FastAPI app/, server-only config/, contracts/v0.1.1 snapshot
 ├── frontend/   # pages, routing, state, API client
 ├── ui/         # reusable UI components
-├── tests/      # unit, integration, contract, e2e
+├── tests/      # core, backend (integration), contract, system, e2e
 ├── docker/     # Docker/NGINX
 ├── scripts/    # harness and future development tooling
 ├── agent/      # shared guides, prompts, handoffs
@@ -57,6 +58,53 @@ reference-software/
 └── .github/    # contribution templates
 ```
 Backend → Core, Frontend → UI; Frontend ↔ Backend는 계약된 HTTP 인터페이스로만 연결. FastAPI·SQLite·NGINX·Docker는 문서 기준이며 React + Vite는 우선 제안(팀 확정 대상). 실제 물리 분리·클라우드·패키지 배포는 별도 승인 대상.
+
+## 로컬 실행 및 데모
+요구 사항: Python 3.12, Node.js ≥ 20.18(권장 22), 선택적으로 Docker(Compose v2). 기본 설정은 네트워크 호출이 없는 결정적 Fake AI(`AI_PROVIDER=fake`)를 사용한다.
+
+```bash
+# 1) Python: core + backend
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.lock
+.venv/bin/pip install --no-deps -e core -e backend
+.venv/bin/pip install pytest jsonschema referencing ruff   # 개발 도구
+# 2) Web: ui + frontend
+npm ci
+# 3) 개발 서버 (터미널 2개)
+cp .env.example .env            # 값 확인; .env는 커밋 금지
+(cd backend && set -a && . ../.env && set +a && mkdir -p data && \
+  DATABASE_URL=sqlite:///./data/lumen.db ../.venv/bin/uvicorn app.main:create_app_from_env --factory --port 8000)
+npm run dev -w frontend          # http://localhost:5173 (/api → 127.0.0.1:8000)
+```
+
+Docker + NGINX(same origin, 로컬 HTTP 데모):
+```bash
+cp .env.example .env
+docker compose -f docker/compose.yaml up --build
+# http://localhost:8080 — Backend 포트는 외부에 공개하지 않으며 SQLite는 lumen-data 볼륨에 영속
+```
+
+검증 명령:
+```bash
+.venv/bin/ruff check .
+.venv/bin/python -m pytest -q                      # unit / integration / contract / system
+npm run lint && npm run typecheck && npm test && npm run build
+npm run test:e2e                                    # Playwright(로컬 Chrome; CI는 PW_CHANNEL=chromium)
+```
+
+| 환경 변수 | 의미 |
+|---|---|
+| `APP_ENV` | `local`/`test`/`production`. production은 fake AI·비보안 쿠키·http Origin을 거부 |
+| `APP_ORIGIN` | POST Origin 허용 목록(쉼표 구분). Origin 누락·불일치는 403 `FORBIDDEN` |
+| `DATABASE_URL` | `sqlite:///<파일 경로>` (메모리 DB 금지) |
+| `CHATBOT_PROFILE` | 시작 시 선택할 승인 Profile. Basic 허용 목록: `general` |
+| `AI_PROVIDER` | `fake` 또는 `anthropic`(실제 과금 호출, 별도 승인 필요) |
+| `AI_API_KEY`, `AI_MODEL` | anthropic 사용 시 필수. 기본 모델 제안 `claude-opus-5-5` |
+| `AI_TIMEOUT_SECONDS`, `AI_MAX_OUTPUT_TOKENS`, `AI_EFFORT`, `AI_REFUSAL_FALLBACK` | 서버 측 AI 호출 정책(기본 60s, 16000, medium, true) |
+| `COOKIE_SECURE` | 운영 HTTPS에서 true 필수, 로컬 HTTP만 false |
+| `LOG_LEVEL` | 구조화 JSON 이벤트 로그 수준 |
+
+설정 또는 Profile 오류는 시작 실패로 처리한다(조용한 fallback 없음). 공개 Profile 정보는 `python -m app.tools.export_public_profile --profile general --out frontend/src/generated/public-profile.json`으로 투영하고 CI에서 `--check`로 일치를 검증한다. 프롬프트·서버 설정은 공개 자원에 포함하지 않는다.
 
 ## CLI 시작
 ```bash

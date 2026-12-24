@@ -1,0 +1,47 @@
+/* Application layout. Component styles and tokens come from @lumen/ui. */
+.app-chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lu-space-5);
+}
+@media (min-width: 900px) {
+  .app-chat {
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    align-items: start;
+  }
+  .app-chat__history {
+    position: sticky;
+    top: var(--lu-space-4);
+    max-height: calc(100vh - 2 * var(--lu-space-4));
+    overflow-y: auto;
+  }
+}
+.app-chat__conversation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lu-space-4);
+  min-width: 0;
+}
+.app-chat__composer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lu-space-2);
+  padding: var(--lu-space-3) 0;
+  background: var(--lu-color-bg);
+}
+.app-muted {
+  margin: 0;
+  color: var(--lu-color-muted);
+}
+.app-user {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.app-header-error {
+  flex-basis: 100%;
+}
+.app-ai-notice {
+  margin: 0;
+}

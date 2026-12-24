@@ -1,0 +1,198 @@
+{
+  "post": {
+    "operationId": "logout",
+    "summary": "로그아웃",
+    "security": [
+      {
+        "sessionCookie": []
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "성공",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "Set-Cookie": {
+            "description": "session_id 세션 쿠키 발급 또는 만료",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../schemas/auth/logout-success.schema.json"
+            },
+            "example": {
+              "success": true,
+              "data": null,
+              "error": null
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "UNAUTHORIZED",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "UNAUTHORIZED"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "UNAUTHORIZED": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "UNAUTHORIZED",
+                    "message": "로그인이 필요합니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "FORBIDDEN",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "FORBIDDEN": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "FORBIDDEN",
+                    "message": "허용되지 않은 요청입니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "DB_ERROR / INTERNAL_ERROR",
+        "headers": {
+          "X-Request-ID": {
+            "description": "서버 생성 요청 추적 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "../../schemas/common/error-response.schema.json"
+                },
+                {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "DB_ERROR",
+                            "INTERNAL_ERROR"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "examples": {
+              "DB_ERROR": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "DB_ERROR",
+                    "message": "데이터 처리에 실패했습니다."
+                  }
+                }
+              },
+              "INTERNAL_ERROR": {
+                "value": {
+                  "success": false,
+                  "data": null,
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "서버 오류가 발생했습니다."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
