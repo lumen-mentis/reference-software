@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChatRequest",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "pattern": "^\\s*\\S(?:[\\s\\S]{0,1998}\\S)?\\s*$",
+      "description": "양쪽 공백 제거 후 1~2000자. 서버에서 trim 후 길이 검증한다.",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "question"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+target-version = "py312"
+line-length = 120
+extend-exclude = ["backend/contracts", ".reference", "node_modules"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
+ignore = ["S101", "S311"]
+
+[lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S603", "S607", "B017", "E731", "E501", "S608"]
+# Only module-level column-list constants are interpolated; all values are bound parameters.
+"backend/app/repositories/sqlite_repository.py" = ["S608"]
+
+[lint.isort]
+known-first-party = ["app", "chatbot_core", "tests"]

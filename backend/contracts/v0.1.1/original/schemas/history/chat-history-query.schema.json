@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChatHistoryQuery",
+  "description": "HTTP 쿼리 파라미터를 정수로 파싱한 후 검증하는 내부 표현. JSON 요청 본문이 아님. 생략 시 limit=20 적용.",
+  "type": "object",
+  "properties": {
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    },
+    "before_id": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false
+}

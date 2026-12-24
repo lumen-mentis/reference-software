@@ -1,0 +1,105 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI 챗봇 공통 API",
+    "version": "0.1.1",
+    "description": "4인 팀 개발용 초기 계약서. 동일 출처 쿠키 세션 인증. POST Origin 검증. 세부 구현 전 합의안. 기능별 분리본."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "$ref": "api/auth/register.openapi.json"
+    },
+    "/api/auth/login": {
+      "$ref": "api/auth/login.openapi.json"
+    },
+    "/api/auth/logout": {
+      "$ref": "api/auth/logout.openapi.json"
+    },
+    "/api/auth/me": {
+      "$ref": "api/auth/me.openapi.json"
+    },
+    "/api/chat": {
+      "$ref": "api/chat/send-question.openapi.json"
+    },
+    "/api/me/chats": {
+      "$ref": "api/history/list-chats.openapi.json"
+    },
+    "/api/health": {
+      "$ref": "api/ops/health.openapi.json"
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session_id",
+        "description": "서버가 발급하는 HttpOnly 세션 쿠키"
+      }
+    },
+    "schemas": {
+      "RegisterRequest": {
+        "$ref": "schemas/auth/register-request.schema.json"
+      },
+      "LoginRequest": {
+        "$ref": "schemas/auth/login-request.schema.json"
+      },
+      "User": {
+        "$ref": "schemas/auth/user.schema.json"
+      },
+      "RegisteredUser": {
+        "$ref": "schemas/auth/registered-user.schema.json"
+      },
+      "RegisterSuccess": {
+        "$ref": "schemas/auth/register-success.schema.json"
+      },
+      "UserSuccess": {
+        "$ref": "schemas/auth/user-success.schema.json"
+      },
+      "LogoutSuccess": {
+        "$ref": "schemas/auth/logout-success.schema.json"
+      },
+      "ChatRequest": {
+        "$ref": "schemas/chat/chat-request.schema.json"
+      },
+      "Chat": {
+        "$ref": "schemas/chat/chat.schema.json"
+      },
+      "ChatSuccess": {
+        "$ref": "schemas/chat/chat-success.schema.json"
+      },
+      "ChatHistory": {
+        "$ref": "schemas/history/chat-history.schema.json"
+      },
+      "ChatHistorySuccess": {
+        "$ref": "schemas/history/chat-history-success.schema.json"
+      },
+      "Health": {
+        "$ref": "schemas/ops/health.schema.json"
+      },
+      "HealthSuccess": {
+        "$ref": "schemas/ops/health-success.schema.json"
+      },
+      "Error": {
+        "$ref": "schemas/common/error.schema.json"
+      },
+      "ErrorResponse": {
+        "$ref": "schemas/common/error-response.schema.json"
+      },
+      "AIMessage": {
+        "$ref": "schemas/internal/ai/ai-message.schema.json"
+      },
+      "AIContext": {
+        "$ref": "schemas/internal/ai/ai-context.schema.json"
+      },
+      "ChatHistoryQuery": {
+        "$ref": "schemas/history/chat-history-query.schema.json"
+      }
+    }
+  }
+}

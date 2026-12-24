@@ -1,0 +1,167 @@
+{
+  "source": "https://github.com/bs7703/B7-1/tree/main/chatbot-api-contracts-main/chatbot-api-contracts",
+  "ref": "main",
+  "retrieved_kst": "2026-12-23",
+  "files": [
+    {
+      "path": "api/auth/register.md",
+      "git_blob_sha": "fe6c6fe468b3c36880a6bd3997db6cdd95d28650"
+    },
+    {
+      "path": "api/auth/register.openapi.json",
+      "git_blob_sha": "e6c8364871aa6ce80cb09924872b5bfc6ece145d"
+    },
+    {
+      "path": "api/auth/login.md",
+      "git_blob_sha": "f8d28ee275bab38abc2b347d28369fc88071b933"
+    },
+    {
+      "path": "api/auth/login.openapi.json",
+      "git_blob_sha": "6e2df5ef5b9ef652399b47886f4d41674c9d49e2"
+    },
+    {
+      "path": "api/auth/logout.md",
+      "git_blob_sha": "13e29294e02d7ce365dfb942fd28e7a5d99eb7b1"
+    },
+    {
+      "path": "api/auth/logout.openapi.json",
+      "git_blob_sha": "2c674f906adc11883f9db7fe06517fff5b48c6fa"
+    },
+    {
+      "path": "api/auth/me.md",
+      "git_blob_sha": "3dcb44ccee1f6ff03f5e2913fae00fd90fdb1255"
+    },
+    {
+      "path": "api/auth/me.openapi.json",
+      "git_blob_sha": "4f6e88b8196d944d904c7a9d33af47b44c2c63ba"
+    },
+    {
+      "path": "api/chat/send-question.md",
+      "git_blob_sha": "de4dea9cc23ca50d7f29bdc96fc0ac555f005b8a"
+    },
+    {
+      "path": "api/chat/send-question.openapi.json",
+      "git_blob_sha": "bb65eab692b28743f312c25823c785da80e7e375"
+    },
+    {
+      "path": "api/history/list-chats.md",
+      "git_blob_sha": "b55e0d9786540719c8d41db8931628b9c5d7cea0"
+    },
+    {
+      "path": "api/history/list-chats.openapi.json",
+      "git_blob_sha": "707ba1ddb087d5cc08904ca7bad145913426b903"
+    },
+    {
+      "path": "api/ops/health.md",
+      "git_blob_sha": "1baa82b1ae25e6192b56f3180880b625e9f384bc"
+    },
+    {
+      "path": "api/ops/health.openapi.json",
+      "git_blob_sha": "d2900653cc31d537867ba55dcf9877693636d916"
+    },
+    {
+      "path": "schemas/auth/register-request.schema.json",
+      "git_blob_sha": "9fe9166f9c966f78f3fd5fea1ac06b3e6558e9e7"
+    },
+    {
+      "path": "schemas/auth/login-request.schema.json",
+      "git_blob_sha": "a7b676cb8c347409047bbe7baaf97cea82a75c1b"
+    },
+    {
+      "path": "schemas/auth/user.schema.json",
+      "git_blob_sha": "2e295788ff23ba42aaa911ae81caaab30543eefa"
+    },
+    {
+      "path": "schemas/auth/registered-user.schema.json",
+      "git_blob_sha": "19a78c92b6ba8a730d1ceda024d2e707a129b041"
+    },
+    {
+      "path": "schemas/auth/register-success.schema.json",
+      "git_blob_sha": "a0ed896914ca3518875db8ed1bc33c428bc2abf5"
+    },
+    {
+      "path": "schemas/auth/user-success.schema.json",
+      "git_blob_sha": "44706a8fae50f5dd6234bda068d1d0fc12e88331"
+    },
+    {
+      "path": "schemas/auth/logout-success.schema.json",
+      "git_blob_sha": "049bb36ed3ffcec44444cfbfb97affce17b6b49d"
+    },
+    {
+      "path": "schemas/chat/chat-request.schema.json",
+      "git_blob_sha": "8d097ffee8ddd98608c563d4e72db9c8b38402f4"
+    },
+    {
+      "path": "schemas/chat/chat.schema.json",
+      "git_blob_sha": "dc94115fcfe868b51671d7b7fd457a223b256ebe"
+    },
+    {
+      "path": "schemas/chat/chat-success.schema.json",
+      "git_blob_sha": "160240b57cf825b5a209eee235a308ed82b5a35c"
+    },
+    {
+      "path": "schemas/history/chat-history.schema.json",
+      "git_blob_sha": "0437a75c041024150028eb24f6d60433620126c8"
+    },
+    {
+      "path": "schemas/history/chat-history-success.schema.json",
+      "git_blob_sha": "da11ec92f0f570a9295f6626d209c0db4e8792b2"
+    },
+    {
+      "path": "schemas/history/chat-history-query.schema.json",
+      "git_blob_sha": "b9454c9e1624e0780e958239d2e10467ba255c30"
+    },
+    {
+      "path": "schemas/ops/health.schema.json",
+      "git_blob_sha": "405ee2687ec166c5a4f050fd6a3984ba7d453057"
+    },
+    {
+      "path": "schemas/ops/health-success.schema.json",
+      "git_blob_sha": "41bba06cb39b58bd411726e04255ef56a6adc9dc"
+    },
+    {
+      "path": "schemas/common/error.schema.json",
+      "git_blob_sha": "60cc8335992fcc6cc286135ed386953f73843f68"
+    },
+    {
+      "path": "schemas/common/error-response.schema.json",
+      "git_blob_sha": "5cdcaef18686e4f836004af4a58580fc6c28d11c"
+    },
+    {
+      "path": "schemas/internal/ai/ai-message.schema.json",
+      "git_blob_sha": "a2093dc723cea48ed202ed2dee17411fdc9a6a89"
+    },
+    {
+      "path": "schemas/internal/ai/ai-context.schema.json",
+      "git_blob_sha": "d8cd47366b1d2a4f39eebd29d92deb7bbc6801b0"
+    },
+    {
+      "path": "common/rules.md",
+      "git_blob_sha": "d929f85bc16387e417fc42311078482837748440"
+    },
+    {
+      "path": "common/errors.md",
+      "git_blob_sha": "778595a8cb6a3505959f3227fe1539a4c9d7eb46"
+    },
+    {
+      "path": "internal/ai-context.md",
+      "git_blob_sha": "86022c615ec736f366394e04f00a0d7a4617e38f"
+    },
+    {
+      "path": "internal/logging.md",
+      "git_blob_sha": "363930ef684a913856aaffbd39bf43e56d08f97e"
+    },
+    {
+      "path": "internal/repository.md",
+      "git_blob_sha": "392f7a33f494eb1281587b07399e7908513e4c06"
+    },
+    {
+      "path": "openapi.json",
+      "git_blob_sha": "ca23332c66a74e8e2e92088ceb89955cd71c45ff"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "30d12ad99572472fc068eac19be4fa0ca56f05c3"
+    }
+  ]
+}

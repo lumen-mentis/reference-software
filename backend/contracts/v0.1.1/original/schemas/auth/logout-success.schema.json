@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LogoutSuccess",
+  "type": "object",
+  "properties": {
+    "success": {
+      "const": true
+    },
+    "data": {
+      "type": "null"
+    },
+    "error": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "success",
+    "data",
+    "error"
+  ],
+  "additionalProperties": false
+}
