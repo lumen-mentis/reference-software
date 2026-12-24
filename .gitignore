@@ -1,0 +1,48 @@
+# Local design reference and agent-local settings
+/.reference/
+.agent-local/
+.claude/settings.local.json
+.agents/local/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+# JS / frontend
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+playwright-report/
+test-results/
+# Secrets (track example files only)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+# Runtime state and sensitive local data
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+/logs/
+/data/
+/artifacts/
+# IDE / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
