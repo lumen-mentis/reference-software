@@ -25,7 +25,7 @@ First Basic-phase implementation of the Lumen Reference Software: domain-indepen
 | Date/time | 2026-12-24 (Asia/Seoul) |
 | Repository / branch | lumen-mentis/reference-software, `feature/5-basic-reference-implementation` |
 | Base | `main` @ e1e02a28a701576fd3ec673d749f9f0a77660e04 |
-| Issue / PR | #5 (created this task); PR: see GitHub (opened from this branch) |
+| Issue / PR | #5 (created this task); PR #6 (draft → ready for review) |
 | Documentation pin | lumen-mentis/documentation @ 5cb7f6e8e8a4d41d1441230c941dbb005ae75af7 (v1.6), verified with `scripts/sync-documentation.sh` |
 | Contract | original v0.1.1 (vendored byte-identical to the manifest in `backend/contracts/v0.1.1/`) |
 | Stage | Basic only. No codyssey Profile, Manager/Tutor, Extension or cloud work |
@@ -74,13 +74,13 @@ Environment: macOS (Darwin 27.2), Python 3.12.8, SQLite 3.54.0, Node 20.18.0, np
 | Frontend | `npm ci && npm run lint && npm run typecheck && npm test && npm run build` | PASS (ui 37 tests, frontend 63 tests) |
 | Browser E2E (SYS01/UI01-03, XSS, HttpOnly) | `npm run test:e2e` (Chrome → vite preview → uvicorn → temp SQLite, fake AI) | PASS: 2 tests |
 | Documented dev procedure (DEP03 partial) | `.env.example` → uvicorn → health/register via curl | PASS |
-| Docker compose build/run, NGINX same-origin | `docker compose -f docker/compose.yaml up --build` | **NOT RUN** locally (Docker not installed); defined as the CI `docker` job |
-| CI workflow on GitHub | push/PR | PENDING at handoff time; see PR checks |
+| Docker compose build/run, NGINX same-origin | `docker compose -f docker/compose.yaml up --build -d --wait` + curl smoke | **NOT RUN locally** (Docker not installed). **PASS in CI** `docker` job (https://github.com/lumen-mentis/reference-software/actions/runs/51565756924): health via NGINX, SPA fallback, POST without Origin → 403, register with Origin → success, backend port 8000 not published |
+| CI workflow on GitHub | PR #6 | First run FAIL (workflow path bug in the profile `--check` step; fixed in `ci: fix public profile check path`). Re-run PASS: python, frontend, e2e (chromium), docker, ci-gate (https://github.com/lumen-mentis/reference-software/actions/runs/51565756924) |
 | Live Anthropic call | `RUN_LIVE_AI=1 pytest -m live_ai` | **NOT RUN** (needs a key, cost approval and explicit authorization) |
 | HTTPS / Secure cookie end-to-end, AWS, external URL (R06, DEP01/02) | — | **NOT RUN** (out of Basic scope / unauthorized) |
 | Performance, backup/restore, accessibility audit, AI quality (PF08) | — | NOT RUN; human acceptance |
 
-Test ID coverage (automated, fake AI): AUTH01–06, CHAT01–04, DB01–05 (DB05 via a real server restart on the same file), HIST01–03, ERR01–05, LOG01–03, SEC01–05 (SEC02 secure flag as a header check; HTTPS not run), PF01–PF07 within Basic scope (PF04/PF07 general only), RP01–RP04 (RP04 through the CI docker job, pending).
+Test ID coverage (automated, fake AI): AUTH01–06, CHAT01–04, DB01–05 (DB05 via a real server restart on the same file), HIST01–03, ERR01–05, LOG01–03, SEC01–05 (SEC02 secure flag as a header check; HTTPS not run), PF01–PF07 within Basic scope (PF04/PF07 general only), RP01–RP04 (RP04 via the CI docker job; HTTPS not covered).
 
 ## Review findings and resolution
 Independent review: no high-severity findings. Resolved in this branch:
@@ -109,7 +109,7 @@ Kept as documented judgement calls: L3 (404/405 with code BAD_REQUEST); 413/504 
 - No rate limiting, request-size envelope, or session cleanup job (not in v0.1.1; would need contract/ops decisions).
 
 ## Next steps
-1. Human: review the PR and CI results (`ci-gate`), and run the Docker demo per README.
+1. Human: review PR #6 and CI results (`ci-gate` green), and optionally run the Docker demo locally per README.
 2. Team: decide the D04 model/budget; if authorized, run `RUN_LIVE_AI=1` smoke with a non-production key and record the result.
 3. Human: independent review → merge → verify the integrated main SHA → create/push the annotated `basic` tag with the human-only commands in agent/guides/phase-tags.md.
 4. Only after the `basic` tag is verified and explicitly authorized: Baseline (codyssey Profile).
